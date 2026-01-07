@@ -119,7 +119,7 @@ void axil_platform_clear_status();
 hw_val_t axil_read_register  (hw_addr_t offset);
 
 // write <value> to the HW registers with offset <offset> relative to the AXI-LITE base address:
-void     axil_write_register (hw_addr_t offset, hw_val_t value);
+void  axil_write_register (hw_addr_t offset, hw_val_t value);
 
 //
 // DMA Registers:
@@ -179,6 +179,7 @@ void iic_write(hw_u8_t addr, hw_u8_t reg, const hw_u8_t *data, hw_u32_t len);
 // data: pointer to hw_u8 array to receive bytes
 // len: number of bytes to read
 void iic_read(hw_u8_t addr, hw_u8_t reg, hw_u8_t *data, hw_u32_t len);
+void iic_repeated_read(hw_u8_t addr, hw_u8_t reg, hw_u8_t *data, hw_u32_t len);
 
 //
 // PS GPIO (MIO) Interface:

@@ -17,6 +17,7 @@
 #include "atc.h"
 #include "adc.h"
 #include "asic.h"
+#include "asic_menu.h"
 #include "led.h"
 
 #define EMAC_DEVICE_ID      XPAR_XEMACPS_0_DEVICE_ID
@@ -105,6 +106,36 @@ void blink_leds(){
   blink_red_led();
   blink_pacman_leds();
 }
+
+void toggle_power(){
+  unsigned vddd[] = {0x00, 0x2000, 0x4000, 0x8000, 0xFFFF};
+  unsigned vdda[] = {0x00, 0x2000, 0x4000, 0x8000, 0xFFFF};
+  static int mode = 0;
+  mode = (mode + 1) % 5;
+
+  printf("INFO: setting VDDD to 0x%x \r\n", vddd[mode]);
+  for (int i=0; i<10; i++){
+    iic_set_vddd(i, vddd[mode]);
+  }
+
+  printf("INFO: setting VDDA to 0x%x \r\n", vdda[mode]);
+  for (int i=0; i<10; i++){
+    iic_set_vdda(i, vdda[mode]);
+  }
+}
+void monitor_power(){
+  for (int i=0; i<10; i++){
+    printf("TILE %2d POWER SUMMARY:\r\n", i+1);
+    unsigned vdda = iic_mon_vdda_mv(i);
+    unsigned vddd = iic_mon_vddd_mv(i);
+    unsigned idda = iic_mon_idda_ma(i);
+    unsigned iddd = iic_mon_iddd_ma(i);
+
+    printf("VDDA:  voltage:  %5d mV current: %5d mA\r\n", vdda, idda);
+    printf("VDDD:  voltage:  %5d mV current: %5d mA\r\n", vddd, iddd);
+  }
+}
+
 
 void rxtx_menu(){
   printf("RX/TX Menu: \r\n");
@@ -252,32 +283,31 @@ void atc_menu(){
 }
 
 void iic_menu(){
-}
-
-void adc_menu(){
-}
-
-void asic_menu(){
-  xil_printf("ASIC Menu: \r\n");
+  printf("IIC signal menu:  \r\n");
   while(1){
-    xil_printf("choose an option:\r\n");
-    xil_printf("(0) exit ASIC Menu \r\n");
-    xil_printf("(1) toggle ASIC power (2) ASIC hello \r\n");
+    printf("choose an option:\r\n");
+    printf("(0) Exit  menu\r\n");
+    printf("(1) togglr_power (2) monitor power  \r\n");
+   
+
     unsigned char c=inbyte();
-    xil_printf("pressed:  %c\n\r", c);
+    printf("pressed:  %c\r\n", c);
     switch(c){
     case '0':
       return;
     case '1':
-      toggle_asic_power();
+      toggle_power();
       break;
     case '2':
-      asic_hello();
+      monitor_power();
       break;
     default:
-      xil_printf("invalid selection...\n\r");
+      printf("invalid selection...\r\n");
     }
   }
+}
+
+void adc_menu(){
 }
 
 int main(){

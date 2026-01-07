@@ -6,9 +6,12 @@
 #include "xtime_l.h"
 #include "hw_access.h"
 
+
+//no need for bare-metal
 void axil_platform_init(){}
 
 void axil_platform_close(){}
+///////
 
 hw_u32_t axil_platform_status(){ return HW_SUCCESS; }
 
@@ -18,7 +21,7 @@ hw_val_t axil_read_register  (hw_addr_t offset){
   return Xil_In32(AXIL_REGISTERS_BASEADDR+offset);
 }
 
-void     axil_write_register (hw_addr_t offset, hw_val_t value){
+void axil_write_register (hw_addr_t offset, hw_val_t value){
   Xil_Out32(AXIL_REGISTERS_BASEADDR+offset, value);
 }
 
@@ -142,6 +145,31 @@ void iic_read(hw_u8_t addr, hw_u8_t reg, hw_u8_t *data, hw_u32_t len) {
   while (XIicPs_BusIsBusy(&iicps)) { /* wait */ }
 }
 
+
+
+void iic_repeated_read(hw_u8_t addr, hw_u8_t reg, hw_u8_t *data, hw_u32_t len) {
+  hw_u8_t reg_buf = reg;
+  int status;
+
+  XIicPs_SetOptions(&iicps, XIICPS_REP_START_OPTION);
+
+  status = XIicPs_MasterSendPolled(&iicps, &reg_buf, 1, addr);
+  if (status != XST_SUCCESS) {
+    printf("I2C read: failed to send reg/cmd 0x%x\r\n", reg);
+    XIicPs_ClearOptions(&iicps, XIICPS_REP_START_OPTION);
+    return;
+  }
+  //while (XIicPs_BusIsBusy(&iicps)) { /* wait */ }
+
+  status = XIicPs_MasterRecvPolled(&iicps, data, len, addr);
+  if (status != XST_SUCCESS) {
+    printf("I2C read failed from addr 0x%x reg/cmd 0x%x\r\n", addr, reg);
+  }
+  while (XIicPs_BusIsBusy(&iicps)) { /* wait */ }
+
+  
+  XIicPs_ClearOptions(&iicps, XIICPS_REP_START_OPTION);
+}
 //
 // PS GPIO (MIO) Interface:
 //

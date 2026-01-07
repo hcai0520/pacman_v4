@@ -1,4 +1,4 @@
-if {[file exists "demo"] == 1} {
+\if {[file exists "demo"] == 1} {
     if {[file exists "demo.old"] == 1} {
 	file delete -force demo.old
     }
@@ -29,6 +29,7 @@ file copy apps/demos/src/rxtx.h      demo/demo/src/
 file copy apps/demos/src/atc.h       demo/demo/src/
 file copy apps/demos/src/adc.h       demo/demo/src/
 file copy apps/demos/src/asic.h      demo/demo/src/
+file copy apps/demos/src/asic_menu.h demo/demo/src/
 
 file copy apps/demos/src/hw_access.c demo/demo/src/
 file copy apps/demos/src/iic.c       demo/demo/src/
@@ -39,6 +40,7 @@ file copy apps/demos/src/rxtx.c      demo/demo/src/
 file copy apps/demos/src/atc.c       demo/demo/src/
 file copy apps/demos/src/adc.c       demo/demo/src/
 file copy apps/demos/src/asic.c      demo/demo/src/
+file copy apps/demos/src/asic_menu.c demo/demo/src/
 
 # Run the application:
 cd demo
