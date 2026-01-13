@@ -32,7 +32,7 @@
 void check_iic(){}
 
 void iic_set_vdda(hw_u32_t chan, hw_u32_t val) {
-    if (chan > 8) return; // Only 8 tile channels
+    if (chan >= 8) return; // Only 8 tile channels
     //0x30 Write to DAC channel 0
     //0x31 Write to DAC channel 1
     hw_u8_t reg = AD5677_BASE_REG + chan*2;
@@ -44,9 +44,9 @@ void iic_set_vdda(hw_u32_t chan, hw_u32_t val) {
 }
 
 void iic_set_vddd(hw_u32_t chan, hw_u32_t val) {
-    if (chan > 8) return; // Only 8 tile channels
+    if (chan >= 8) return; // Only 8 tile channels
 
-    hw_u8_t reg = AD5677_BASE_REG + chan*2 - 1;
+    hw_u8_t reg = AD5677_BASE_REG + chan*2 + 1;
     hw_u8_t buf[2];
     buf[0] = (val >> 8) & 0xFF;
     buf[1] = val & 0xFF;

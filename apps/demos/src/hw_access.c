@@ -116,7 +116,7 @@ void iic_write(hw_u8_t addr, hw_u8_t reg, const hw_u8_t *data, hw_u32_t len) {
   for (hw_u32_t i = 0; i < len; i++) {
     buf[1 + i] = data[i];
   }
-
+  //printf("DAC write: reg=0x%02x data=%02x %02x\r\n", buf[0], buf[1], buf[2]);
   int status = XIicPs_MasterSendPolled(&iicps, buf, buf_len, addr);
   if (status != XST_SUCCESS) {
     printf("I2C write failed to addr 0x%x reg 0x%x\r\n", addr, reg);

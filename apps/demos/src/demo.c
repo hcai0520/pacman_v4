@@ -114,17 +114,17 @@ void toggle_power(){
   mode = (mode + 1) % 5;
 
   printf("INFO: setting VDDD to 0x%x \r\n", vddd[mode]);
-  for (int i=0; i<10; i++){
+  for (int i=0; i<8; i++){
     iic_set_vddd(i, vddd[mode]);
   }
 
   printf("INFO: setting VDDA to 0x%x \r\n", vdda[mode]);
-  for (int i=0; i<10; i++){
+  for (int i=0; i<8; i++){
     iic_set_vdda(i, vdda[mode]);
   }
 }
 void monitor_power(){
-  for (int i=0; i<10; i++){
+  for (int i=0; i<8; i++){
     printf("TILE %2d POWER SUMMARY:\r\n", i+1);
     unsigned vdda = iic_mon_vdda_mv(i);
     unsigned vddd = iic_mon_vddd_mv(i);
@@ -287,7 +287,7 @@ void iic_menu(){
   while(1){
     printf("choose an option:\r\n");
     printf("(0) Exit  menu\r\n");
-    printf("(1) togglr_power (2) monitor power  \r\n");
+    printf("(1) toggle_power (2) monitor power  \r\n");
    
 
     unsigned char c=inbyte();

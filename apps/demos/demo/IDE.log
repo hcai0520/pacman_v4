@@ -1,0 +1,4 @@
+13:49:48 DEBUG : Logs will be stored at '/home/hongc/pacman_v4/apps/demos/demo/IDE.log'.
+13:49:48 INFO  : Registering command handlers for Vitis TCF services
+13:49:48 INFO  : Result from executing command 'getProjects': 
+13:49:48 INFO  : Platform repository initialization has completed.

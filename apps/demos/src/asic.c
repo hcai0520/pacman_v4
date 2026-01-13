@@ -175,11 +175,12 @@ hw_u32_t asic_calc_parity(hw_u32_t * word){
 }
 
 void asic_config_write(hw_u32_t * word, hw_u8_t chip, hw_u8_t addr, hw_u8_t data){
-  word[0]  = 0x1c000002;
   if (G_ASIC_VER == LARPIX_V3){
+    word[0]  = 0x1c000002;
     word[1]  = 0x02254139;
   }else if (G_ASIC_VER == LARPIX_V2B){
-    word[0]  = 0x00000000;
+    word[0]  = 0x1c000002;
+    word[1]  = 0x00000000;
   }
   word[0] |= (chip << 2);
   word[0] |= (addr << 10);
@@ -192,11 +193,12 @@ void asic_config_write(hw_u32_t * word, hw_u8_t chip, hw_u8_t addr, hw_u8_t data
 }
 
 void asic_config_read(hw_u32_t * word, hw_u8_t chip, hw_u8_t addr){
-  word[0]  = 0x1c000003;
   if (G_ASIC_VER == LARPIX_V3){
+    word[0]  = 0x1c000003;
     word[1]  = 0x02254139;
   }else if (G_ASIC_VER == LARPIX_V2B){
-    word[0]  = 0x00000000;
+    word[0]  = 0x1c000003;
+    word[1]  = 0x00000000;
   }
   word[0] |= (chip << 2);
   word[0] |= (addr << 10);

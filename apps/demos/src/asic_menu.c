@@ -135,31 +135,31 @@ void asic_config_root(){
     asic_print_packet_summary(&payload[2*i]);
   }
 
-  printf("INFO sending... \n");
+  printf("INFO sending... \r\n");
   asic_batch_tx(payload, NUM_WORDS);
 
   usleep(10000);
 
   NUM_WORDS = 12;
   // set various enables:
-  asic_config_write(&payload[0], CHIP_ID, 123, 0xC0);
+  asic_config_write(&payload[0], CHIP_ID, 123, 0xC0);//1101000
   // i_rx 0-1
-  asic_config_write(&payload[2], CHIP_ID, 243, 0x77);
+  asic_config_write(&payload[2], CHIP_ID, 243, 0x77);//01110111
   // r_term1
-  asic_config_write(&payload[4], CHIP_ID, 248, 0x07);
+  asic_config_write(&payload[4], CHIP_ID, 248, 0x07);//00000111
   // enable POSI
-  asic_config_write(&payload[6], CHIP_ID, 126, 0x2);
+  asic_config_write(&payload[6], CHIP_ID, 126, 0x2);//0010;POSI1
   // enable tx_slices 0-3
-  asic_config_write(&payload[8], CHIP_ID, 239, 0x77);
+  asic_config_write(&payload[8], CHIP_ID, 239, 0x77);//Active high
   asic_config_write(&payload[10], CHIP_ID, 240, 0x77);
   // tx_diff 0-3
-  asic_config_write(&payload[12], CHIP_ID, 241, 0x77);
+  asic_config_write(&payload[12], CHIP_ID, 241, 0x77);//Active low
   asic_config_write(&payload[14], CHIP_ID, 242, 0x77);
   //common mode
-  asic_config_write(&payload[16], CHIP_ID, 254, 0x55);
+  asic_config_write(&payload[16], CHIP_ID, 254, 0x55);//01010101[6:4]piso1[2:0]piso0 Active high
   asic_config_write(&payload[18], CHIP_ID, 255, 0x55);
   //piso downstream:
-  asic_config_write(&payload[20], CHIP_ID, 125, 0xF);
+  asic_config_write(&payload[20], CHIP_ID, 125, 0xF);//1111;MISO3;PISO2;PISO1;PISO0
   //piso upstream:
   asic_config_write(&payload[22], CHIP_ID, 124, 0x0);
 
@@ -167,7 +167,7 @@ void asic_config_root(){
     asic_print_packet_summary(&payload[2*i]);
   }
 
-  printf("INFO sending... \n");
+  printf("INFO sending... \r\n");
   asic_batch_tx(payload, NUM_WORDS);
 }
 
@@ -188,7 +188,7 @@ void asic_request_read_all(){
     asic_print_packet_summary(&payload[2*i]);
   }
 
-  printf("INFO sending... \n");
+  printf("INFO sending... \r\n");
   asic_batch_tx(payload, NUM_WORDS);
 
 }
@@ -208,7 +208,7 @@ void asic_hello(){
     asic_print_packet_summary(&payload[2*i]);
   }
 
-  printf("INFO sending... \n");
+  printf("INFO sending... \r\n");
   asic_batch_tx(payload, NUM_WORDS);
 }
 
